@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#070b14">
+  <title>B.Voc Study Hub | Sem-1 Notes & IMP</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- COMPACT STICKY HEADER -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-text">
+          <span class="brand-title">B.Voc Study Hub</span>
+          <span class="brand-sub">Sem-1 • Notes & IMP PDFs</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button id="timetableBtn" class="btn-nav" title="Exam Timetable">
+          <span>📅</span> <span class="hide-xs">Timetable</span>
+        </button>
+        <button id="whatsappShare" class="btn-nav btn-wa" title="Share on WhatsApp">
+          <span>📲</span> <span class="hide-xs">Share</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="main-container">
+
+    <!-- COMPACT TOP SEARCH & INTRO -->
+    <section class="top-panel">
+      <div class="top-heading">
+        <h1>All Sem-1 Exam PDFs</h1>
+        <p>Tap any subject below to read online or download PDF</p>
+      </div>
+
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search HTML, C, PHP, DBMS, GIKST..." 
+          autocomplete="off"
+        >
+        <button id="clearSearch" class="clear-btn" style="display: none;" aria-label="Clear search">✕</button>
+      </div>
+    </section>
+
+    <!-- SIMPLE WRAP-AROUND SUBJECT BUTTONS (NO HIDDEN SCROLL ON PHONE) -->
+    <section class="filter-section">
+      <div class="filter-group">
+        <div class="filter-heading">1. Select Subject</div>
+        <div class="subject-grid" id="subjectTabs">
+          <button class="subj-btn active" data-subject="all">✨ All (26)</button>
+          <button class="subj-btn" data-subject="webcraft">🌐 WebCraft (HTML)</button>
+          <button class="subj-btn" data-subject="circuit_c">⚡ Circuit-C</button>
+          <button class="subj-btn" data-subject="php">🐘 PHP</button>
+          <button class="subj-btn" data-subject="dbms">🗄️ DBMS</button>
+          <button class="subj-btn" data-subject="gikst">🏛️ GIKST (मराठी)</button>
+          <button class="subj-btn" data-subject="environment">🌱 Environment</button>
+          <button class="subj-btn" data-subject="marathi">📖 Marathi (MAAET)</button>
+        </div>
+      </div>
+
+      <div class="filter-group type-group">
+        <div class="type-segment" id="typePills">
+          <button class="seg-btn active" data-type="all">All PDFs</button>
+          <button class="seg-btn" data-type="sticky">📌 Sticky Notes</button>
+          <button class="seg-btn" data-type="imp">🔥 25 MIMP Q&amp;A</button>
+          <button class="seg-btn" data-type="classroom">📂 Classroom Docs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS STATUS -->
+    <div class="results-bar">
+      <span id="resultsCount">Loading PDFs...</span>
+    </div>
+
+    <!-- CARDS GRID -->
+    <div class="cards-grid" id="cardsGrid">
+      <!-- Injected by app.js -->
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <div class="empty-icon">🔍</div>
+      <h3>No PDFs matched your search</h3>
+      <p>Try clearing the search or selecting "All".</p>
+      <button class="btn btn-primary" id="resetFiltersBtn">Show All PDFs</button>
+    </div>
+
+  </main>
+
+  <!-- DESKTOP PDF PREVIEW MODAL -->
+  <div class="modal-overlay" id="pdfModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">📄</span>
+          <h3 class="modal-title" id="modalPdfTitle">PDF Preview</h3>
+        </div>
+        <div class="modal-actions">
+          <a href="#" id="modalOpenTabBtn" target="_blank" class="btn btn-secondary btn-sm">
+            ↗️ Fullscreen
+          </a>
+          <a href="#" id="modalDownloadBtn" class="btn btn-primary btn-sm" download>
+            ⬇️ Download
+          </a>
+          <button id="modalCloseBtn" class="modal-close" title="Close">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfFrame" src="" title="PDF Viewer"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM TIMETABLE MODAL -->
+  <div class="modal-overlay" id="timetableModal">
+    <div class="modal-container timetable-modal">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">📅</span>
+          <h3 class="modal-title">Sem-1 Exam Timetable</h3>
+        </div>
+        <button id="closeTimetableBtn" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body timetable-body">
+        <div class="alert-box">
+          ⏰ <b>Time:</b> 02:00 PM – 04:00 PM (Arrive 15 mins early)
+        </div>
+        <div class="table-scroll">
+          <table class="timetable-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Code</th>
+                <th>Subject</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>17 Nov</td>
+                <td><span class="code-badge">GEIKT-111</span></td>
+                <td>GIKST (मराठी)</td>
+              </tr>
+              <tr>
+                <td>18 Nov</td>
+                <td><span class="code-badge">AEEAT-111</span></td>
+                <td>Environment Awareness</td>
+              </tr>
+              <tr>
+                <td>19 Nov</td>
+                <td><span class="code-badge">MAAET-111</span></td>
+                <td>Vyavharic Marathi-I</td>
+              </tr>
+              <tr>
+                <td>20 Nov</td>
+                <td><span class="code-badge">GE-OE</span></td>
+                <td>Open Elective</td>
+              </tr>
+              <tr>
+                <td>21 Nov</td>
+                <td><span class="code-badge">SDMAT-111</span></td>
+                <td>PHP Programming</td>
+              </tr>
+              <tr>
+                <td>23 Nov</td>
+                <td><span class="code-badge">SDMAT-112</span></td>
+                <td>DBMS</td>
+              </tr>
+              <tr>
+                <td>24 Nov</td>
+                <td><span class="code-badge accent">ESMAT-111</span></td>
+                <td><b>Web Craft (HTML/CSS)</b></td>
+              </tr>
+              <tr>
+                <td>25 Nov</td>
+                <td><span class="code-badge accent">ESMAT-112</span></td>
+                <td><b>Circuit-C</b></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p><b>B.Voc Software Development • Sem 1 Study Hub</b></p>
+    <p class="footer-sub">Made by Rohan Kadam for Friends 🚀</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
